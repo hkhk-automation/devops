@@ -234,6 +234,7 @@ tofu output ip
     - `Permission check failed (/vms/<sinu VMID>, VM.Allocate)` või muu `403`: failis `vm.tf` puudub rida `pool_id = "tofu-${var.kasutaja}"` või failis `terraform.tfvars` on `kasutaja` vale. Kasutaja on sinu Proxmoxi nimi ilma `@pve` osata.
     - `VM ... already exists`: VMID on kellegi teise number. Kontrolli, et numbri alguses on sinu N10 number.
     - `Still creating...` kestab üle 5 minuti: ava Proxmoxis masina **Console** ja vaata, kas masin käivitus.
+    - Apply lõpeb hoiatusega `timeout while waiting for the QEMU agent` või `tofu output ip` ei näita aadresse: masinas ei käivitunud operatsioonisüsteem, seega ei tööta ka guest agent. Kõige sagedam põhjus on see, et failis `vm.tf` puudub plokk `cpu`. Ilma selleta saab masin vana protsessoritüübi, millel AlmaLinux ei käivitu. Võrdle oma faili sammu 2.2 koodiga, eriti plokki `cpu` ja rida `stop_on_destroy = true`, seejärel käivita `tofu destroy` ja uuesti `tofu plan` ning `tofu apply`.
 
 Kontrolli, et cloud-init pani võtme masinasse. Asenda `<veeb1 IP>` väljundist `tofu output ip` saadud aadressiga:
 
